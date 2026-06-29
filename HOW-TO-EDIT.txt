@@ -1,0 +1,123 @@
+PLUME — TECH/SAAS WEBSITE TEMPLATE
+HOW TO EDIT THIS TEMPLATE
+=========================================
+
+Thanks for picking up Plume! This is a single-file HTML template (index.html)
+with one image asset (assets/flamingo_clean_2x.png). No build tools, no
+frameworks — just open it in a code editor and edit directly.
+
+-----------------------------------------
+1. FILE STRUCTURE
+-----------------------------------------
+plume/
+  index.html              <- everything (HTML + CSS + JS) lives in this one file
+  assets/
+    flamingo_clean_2x.png <- the hero artwork
+  HOW-TO-EDIT.txt          <- this file
+
+-----------------------------------------
+2. CHANGING TEXT
+-----------------------------------------
+All copy is plain text inside the HTML — search the file for the section
+you want to change:
+
+  - Logo name "Plume"        -> appears in <header> and <footer>, search "Plume"
+  - Hero headline             -> search "Run your business in"
+  - Hero subtext               -> search "Plume turns scattered ops"
+  - Nav links                  -> inside <ul class="nav-links">
+  - Stats numbers (the counting numbers) -> search "stat-num" and edit the
+    data-count="" attribute (this is the number it counts UP to on scroll).
+    Use data-prefix="$" or data-suffix="%" / "M" / "min" the same way the
+    existing ones do.
+  - Steps / process section    -> search "step-num" (01/SENSE, 02/WEIGH, etc.)
+  - Revive Space cards          -> search "tilt-card"
+  - Pricing plans & prices      -> search "price-card"
+  - Insights / blog cards       -> search "insight-card"
+  - Footer links                -> search "foot-col"
+
+-----------------------------------------
+3. CHANGING COLORS
+-----------------------------------------
+Every color in the page is a CSS variable defined once at the very top of
+the <style> block, inside :root { ... }. Change the value there and it
+updates everywhere automatically. The important ones:
+
+  --bg          background of the whole page (near-black)
+  --surface     card backgrounds
+  --violet-1    main brand purple (buttons, links, accents)
+  --violet-2    lighter purple (gradient highlight, hover glows)
+  --violet-3    deep purple (gradient ends)
+  --pink-glow   the warm pink used in the hero "balance" gradient text
+  --text        main text color
+  --muted       secondary / paragraph text color
+
+To re-theme the whole site to blue, teal, gold, etc. — just swap these six
+values. Everything (buttons, glows, the stat numbers, card hovers) inherits
+from them.
+
+-----------------------------------------
+4. SWAPPING THE HERO IMAGE
+-----------------------------------------
+The hero image is referenced once, near the top of <body>:
+
+  <img src="assets/flamingo_clean_2x.png" alt="..." />
+
+Replace assets/flamingo_clean_2x.png with your own image (same filename, or
+update the src path). For best results use:
+  - A subject on a near-black / transparent-feeling background
+  - At least 800px wide
+The CSS already applies a soft radial mask so the image fades into the page
+background automatically — no manual cropping needed on your replacement
+image, just make sure the area around your subject is dark.
+
+-----------------------------------------
+5. LOGOS MARQUEE (the scrolling client names)
+-----------------------------------------
+Search for id="marqueeTrack". It's just a row of <span> tags duplicated
+once for a seamless loop. Replace the text with your own client/partner
+names, or swap each <span> for an <img> logo if you prefer. Keep the list
+duplicated (paste it twice) so the scroll loop has no visible seam.
+
+-----------------------------------------
+6. THE ANIMATED BACKGROUND / CANVAS VISUALS
+-----------------------------------------
+This template uses small bits of vanilla JavaScript (no libraries) to draw:
+  - the drifting purple particles behind the whole page
+  - the "Revive Space" wave visualization
+  - the orbiting glow in the About section
+  - the gradient thumbnail tiles in Insights
+
+These are all inside the <script> tag at the bottom of index.html, each
+wrapped in its own (function(){ ... })() block with a comment header. You
+can delete any one of these blocks (and its matching HTML element) if you
+want a calmer page — nothing else depends on them.
+
+-----------------------------------------
+7. PUBLISHING ON WEBFLOW
+-----------------------------------------
+Webflow doesn't import raw HTML/CSS/JS files directly into its visual
+editor — to use this template on Webflow you have two solid options:
+
+  A) Embed-based: Create a blank Webflow page, add a single "Embed" element
+     covering the page, and paste this file's <head> styles + <body> HTML
+     into it. Quick, but you'll be editing future copy through the embed
+     code, not Webflow's visual tools.
+
+  B) Rebuild the sections as native Webflow elements (Sections, Divs, Rich
+     Text) using this file as your exact visual + copy reference, then
+     re-create the hover/scroll animations using Webflow's built-in
+     Interactions panel. This takes longer but gives full visual-editor
+     control afterward.
+
+Either way, host assets/flamingo_clean_2x.png in your Webflow Assets panel
+and update the image reference to the Webflow-hosted URL.
+
+-----------------------------------------
+8. GENERAL TIPS
+-----------------------------------------
+  - Everything is one file on purpose — Ctrl+F / Cmd+F is your best friend.
+  - The site respects prefers-reduced-motion automatically (accessibility).
+  - It's fully responsive down to mobile; the nav collapses into a hamburger
+    menu under 880px width automatically — no extra setup needed.
+
+Enjoy, and good luck with the launch!
